@@ -20,7 +20,9 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.net.Uri;
 import android.net.http.SslError;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowManager;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -30,7 +32,10 @@ import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import org.omnione.did.ca.BuildConfig;
 import org.omnione.did.ca.R;
@@ -139,9 +144,16 @@ public final class Oid4vciUserInitWebActivity extends BaseActivity {
     }
 
     private void applySystemBarInsets() {
-        applySystemBarInsets(binding.getRoot(), bars -> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN);
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
             applyTopInsetPadding(binding.appBar, bars.top);
-            applyBottomInsetPadding(binding.webView, 0, bars.bottom);
+            applyBottomInsetPadding(binding.getRoot(), 0, Math.max(bars.bottom, ime));
+            return WindowInsetsCompat.CONSUMED;
         });
     }
 
