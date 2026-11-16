@@ -97,5 +97,5 @@ dependencies {
 
     implementation libs.upokecenter.cbor
 
-    implementation files('libs/proximity-holder-1.0.0.aar')
+    implementation files('libs/proximity-holder-3.0.0.aar')
 }

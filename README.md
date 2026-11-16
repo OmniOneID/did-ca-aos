@@ -59,7 +59,7 @@ git clone https://github.com/OmniOneID/did-ca-aos.git
 ## SDK Application Method
 The Android SDK is referred to as `did-client-sdk-aos` below.
 - *did-wallet-sdk-aos-3.0.0.jar*
-- *proximity-holder-1.0.0.aar* (built from `did-proximity-sdk-android`)
+- *proximity-holder-3.0.0.aar* (built from `did-proximity-sdk-android`)
 
 Please refer to the respective links for their own licenses for third-party libraries used by each SDK.
 <br>
@@ -127,7 +127,7 @@ Please refer to the respective links for their own licenses for third-party libr
 
         implementation libs.upokecenter.cbor
 
-        implementation files('libs/proximity-holder-1.0.0.aar')
+        implementation files('libs/proximity-holder-3.0.0.aar')
     }
     ```
 
