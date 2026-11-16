@@ -1,4 +1,4 @@
-# CA AOS Guide
+# CA Android Guide
 
 ## 개요
 본 문서는 OpenDID 인증 클라이언트(Certified App)를 사용하기 위한 가이드이며, 사용자에게 OpenDID에 필요한 WalletToken, Lock/Unlock, Key, DID Document(DID 문서), Verifiable Credential(이하 VC) 정보를 생성, 저장, 관리하는 기능을 제공합니다.
@@ -259,7 +259,7 @@ source/did-ca-aos/
 
 ChangeLog는 아래에서 확인할 수 있습니다.
 <br>
-- [CA AOS](CHANGELOG.md)   
+- [CA Android](CHANGELOG.md)   
 
 ## 데모 영상 <br>
 OpenDID 시스템의 실제 동작을 보여주는 데모 영상은 [Demo Repository](https://github.com/OmniOneID/did-demo-server)에서 확인하실 수 있습니다. <br>

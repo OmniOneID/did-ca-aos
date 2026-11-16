@@ -1,4 +1,4 @@
-# CA AOS Guide
+# CA Android Guide
 
 ## Overview
 This document is a guide for using the OpenDID authentication client (Certified App), providing users with the functionality to create, store, and manage WalletToken, Lock/Unlock, Key, DID Document, and Verifiable Credential (VC) information required for OpenDID.
@@ -260,7 +260,7 @@ Each screen is implemented as an Activity with its own ViewModel and UiState und
 
 ChangeLog can be found : 
 <br>
-- [CA AOS](CHANGELOG.md)  
+- [CA Android](CHANGELOG.md)  
 
 ## OpenDID Demonstration Videos <br>
 To watch our demonstration videos of the OpenDID system in action, please visit our [Demo Repository](https://github.com/OmniOneID/did-demo-server). <br>
