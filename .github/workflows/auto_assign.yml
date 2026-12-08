@@ -13,25 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Request Reviewers
+        if: github.event.pull_request.user.login != 'JoshuaLeeshock'
         uses: actions/github-script@v6
         with:
           script: |
-            const author = context.payload.pull_request.user.login;
-            let reviewers = ['k3255','djpark0402'];
-            
-            if (reviewers.includes(author)) {
-              if(reviewers.length === 1)
-                  reviewers = reviewers.map(reviewer => reviewer === author ? 'mikyung-lee' : reviewer);
-              else {
-                  reviewers = reviewers.filter(reviewer => reviewer !== author);
-              }
-            }
-
             await github.rest.pulls.requestReviewers({
               owner: context.repo.owner,
               repo: context.repo.repo,
               pull_number: context.payload.pull_request.number,
-              reviewers: reviewers
+              reviewers: ['JoshuaLeeshock']
             });
       - name: Request Assignees
         uses: actions/github-script@v6
