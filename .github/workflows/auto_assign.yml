@@ -27,7 +27,7 @@ jobs:
         uses: actions/github-script@v6
         with:
           script: |
-            const assignees = ['k3255', 'mikyung-lee']; // assignees
+            const assignees = ['mikyung-lee']; // assignees
             
             await github.rest.issues.addAssignees({
               owner: context.repo.owner,
