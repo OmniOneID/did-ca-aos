@@ -1,4 +1,1 @@
-<resources>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="layout_constraintWidth_percent">0.1</dimen>
-</resources>
+<resources></resources>
